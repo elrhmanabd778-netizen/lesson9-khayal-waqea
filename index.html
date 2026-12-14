@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من الخيال إلى الواقع — الصف السادس الابتدائي</title>
+<style>
+:root{
+  --navy:#1b2a5e;
+  --navy-dark:#131f47;
+  --gold:#d4af37;
+  --gold-light:#f3e5b8;
+  --ivory:#fffdf4;
+  --ink:#22293f;
+  --muted:#5b6280;
+  --green:#1e7d46;
+  --red:#b3261e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",serif;
+  background:var(--ivory);
+  color:var(--ink);
+  line-height:1.9;
+}
+header{
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dark) 100%);
+  color:#fff;
+  text-align:center;
+  padding:38px 18px 30px;
+  border-bottom:5px solid var(--gold);
+}
+header .kicker{
+  color:var(--gold-light);
+  font-size:1rem;
+  letter-spacing:.5px;
+}
+header h1{
+  font-size:2.3rem;
+  color:var(--gold);
+  margin:6px 0 4px;
+  line-height:1.4;
+}
+header .sub{font-size:1.05rem;color:#e8ebf7}
+header .badge{
+  display:inline-block;
+  margin-top:14px;
+  background:var(--ivory);
+  color:var(--navy);
+  border:2px solid var(--gold);
+  border-radius:999px;
+  padding:4px 20px;
+  font-weight:700;
+}
+main{max-width:860px;margin:0 auto;padding:24px 16px 10px}
+section{margin-bottom:34px}
+h2{
+  color:var(--navy);
+  font-size:1.45rem;
+  border-right:6px solid var(--gold);
+  padding-right:12px;
+  margin-bottom:16px;
+  line-height:1.5;
+}
+.card{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-radius:14px;
+  padding:20px 22px;
+  box-shadow:0 2px 10px rgba(27,42,94,.06);
+}
+.idea{
+  background:linear-gradient(160deg,#fff 0%,#fdf6dd 100%);
+  border:2px solid var(--gold);
+  font-size:1.12rem;
+  text-align:center;
+}
+.idea strong{color:var(--navy)}
+.para-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.para{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-top:5px solid var(--navy);
+  border-radius:14px;
+  padding:18px 20px;
+  box-shadow:0 2px 10px rgba(27,42,94,.06);
+}
+.para .num{
+  display:inline-block;
+  background:var(--navy);
+  color:var(--gold);
+  font-weight:700;
+  border-radius:50%;
+  width:34px;height:34px;
+  line-height:34px;
+  text-align:center;
+  margin-bottom:8px;
+}
+.para h3{color:var(--navy);font-size:1.15rem;margin-bottom:6px;line-height:1.6}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.point{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-right:5px solid var(--gold);
+  border-radius:12px;
+  padding:14px 18px;
+  box-shadow:0 2px 8px rgba(27,42,94,.05);
+}
+.point strong{color:var(--navy)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(27,42,94,.06)}
+th{
+  background:var(--navy);
+  color:var(--gold);
+  padding:12px 14px;
+  font-size:1.05rem;
+  text-align:right;
+}
+td{padding:11px 14px;border-top:1px solid #efe8cf}
+tr:nth-child(even) td{background:#fdf9ec}
+td.word{font-weight:700;color:var(--navy);white-space:nowrap}
+.qa{margin-bottom:14px}
+.qa .q{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-radius:12px;
+  padding:14px 18px;
+  box-shadow:0 2px 8px rgba(27,42,94,.05);
+}
+.qa .q strong{color:var(--navy)}
+.qa button{
+  margin-top:10px;
+  background:var(--navy);
+  color:var(--gold-light);
+  border:2px solid var(--gold);
+  border-radius:999px;
+  padding:5px 22px;
+  font-family:inherit;
+  font-size:.98rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.qa button:hover{background:var(--navy-dark)}
+.qa .a{
+  display:none;
+  margin-top:12px;
+  background:#fdf6dd;
+  border:1px dashed var(--gold);
+  border-radius:10px;
+  padding:12px 16px;
+}
+.qa .a.open{display:block}
+.quiz-q{
+  background:#fff;
+  border:1px solid #e7dfc4;
+  border-radius:14px;
+  padding:18px 20px;
+  margin-bottom:16px;
+  box-shadow:0 2px 8px rgba(27,42,94,.05);
+}
+.quiz-q .qtext{font-weight:700;color:var(--navy);margin-bottom:12px}
+.quiz-q .qtext .qnum{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  border-radius:50%;
+  width:30px;height:30px;
+  line-height:30px;
+  text-align:center;
+  margin-left:8px;
+  font-size:.95rem;
+}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{
+  font-family:inherit;
+  font-size:1rem;
+  text-align:right;
+  background:var(--ivory);
+  border:2px solid #ddd3ab;
+  border-radius:10px;
+  padding:10px 14px;
+  cursor:pointer;
+  color:var(--ink);
+  line-height:1.7;
+}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct{background:#e3f4e9;border-color:var(--green);color:var(--green);font-weight:700}
+.opt.wrong{background:#fbe7e5;border-color:var(--red);color:var(--red);font-weight:700}
+.feedback{display:none;margin-top:12px;font-weight:700}
+.feedback.show{display:block}
+.feedback.ok{color:var(--green)}
+.feedback.no{color:var(--red)}
+.score-box{
+  display:none;
+  text-align:center;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dark) 100%);
+  color:#fff;
+  border:3px solid var(--gold);
+  border-radius:16px;
+  padding:26px 20px;
+  margin-top:8px;
+}
+.score-box.show{display:block}
+.score-box .score{font-size:2.2rem;color:var(--gold);font-weight:800;line-height:1.4}
+.score-box button{
+  margin-top:14px;
+  background:var(--gold);
+  color:var(--navy);
+  border:none;
+  border-radius:999px;
+  padding:8px 30px;
+  font-family:inherit;
+  font-size:1rem;
+  font-weight:800;
+  cursor:pointer;
+}
+.lesson-end{
+  background:linear-gradient(160deg,#fff 0%,#fdf6dd 100%);
+  border:2px solid var(--gold);
+  text-align:center;
+  font-size:1.12rem;
+}
+.lesson-end strong{color:var(--navy)}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:10px 16px 34px;
+  font-size:1rem;
+}
+footer .line{
+  width:120px;height:3px;
+  background:var(--gold);
+  margin:0 auto 14px;
+  border-radius:2px;
+}
+@media (max-width:640px){
+  header h1{font-size:1.8rem}
+  .para-grid,.points,.opts{grid-template-columns:1fr}
+  main{padding:20px 12px 6px}
+  .card,.para,.quiz-q{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">نص الاستماع — الوحدة الثالثة: العلم والخيال والمستقبل</div>
+  <h1>من الخيال إلى الواقع</h1>
+  <div class="sub">اللغة العربية — الصف السادس الابتدائي — الترم الأول</div>
+  <div class="badge">ملخص الدرس</div>
+</header>
+
+<main>
+
+  <section>
+    <h2>الفكرة العامة</h2>
+    <div class="card idea">
+      المخترعات التي نراها اليوم بدأت <strong>خيالًا في عقول مبدعة</strong>، ثم تحوّلت
+      <strong>بالعلم والتجارب</strong> إلى واقع نعيشه ونستفيد منه؛ فالخيال هو
+      <strong>وقود الإبداع</strong> الذي يحرّك عجلة الابتكار.
+    </div>
+  </section>
+
+  <section>
+    <h2>ملخص فقرات الدرس</h2>
+    <div class="para-grid">
+      <div class="para">
+        <span class="num">١</span>
+        <h3>العقول المبدعة تغيّر العالم</h3>
+        <p>في كل عصر يظهر علماء ومخترعون يغيّرون وجه الحياة الإنسانية. وتبدأ مخترعاتهم أفكارًا تبدو مستحيلة، لكن العقول المبدعة تأخذ هذه الأفكار وتحوّلها إلى واقع يخدم البشر.</p>
+      </div>
+      <div class="para">
+        <span class="num">٢</span>
+        <h3>الأخوان رايت وحلم الطيران</h3>
+        <p>كان الأخوان رايت يتخيلان دائمًا كيف يطير الإنسان في السماء مثل الطيور، وكان حلمهما يبدو مستحيلًا في ذلك الوقت. لكنهما بالدراسة والتجارب العلمية المتكررة حوّلا الحلم إلى حقيقة، واخترعا الطائرة.</p>
+      </div>
+      <div class="para">
+        <span class="num">٣</span>
+        <h3>الخيال وقود الإبداع</h3>
+        <p>الخيال ليس مجرد أحلام، بل هو الوقود الذي يحرّك عجلة الإبداع والابتكار. فالعقول التي تتخيل وتتصور أشياء جديدة هي التي تبتكر وتقدّم للعالم مخترعات لم تكن موجودة من قبل.</p>
+      </div>
+      <div class="para">
+        <span class="num">٤</span>
+        <h3>العلم والخيال معًا أساس اختراعات المستقبل</h3>
+        <p>اختراعات المستقبل تحتاج إلى العلم والخيال معًا؛ فالخيال يرسم الفكرة، والعلم والتجربة ينفذانها. وما نراه اليوم من مخترعات حديثة هو مجرد بداية لما سيأتي في المستقبل.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>أهم ما في الدرس</h2>
+    <div class="points">
+      <div class="point"><strong>كل اختراع بدأ فكرة خيالية</strong> في عقل صاحبه قبل أن يصبح شيئًا حقيقيًا نستخدمه.</div>
+      <div class="point"><strong>الخيال وحده لا يكفي</strong> لصناعة اختراع؛ لا بد معه من علم وتجربة ومثابرة.</div>
+      <div class="point"><strong>الدراسة والتجربة تحقق الحلم</strong> كما فعل الأخوان رايت حتى حققا حلم الطيران.</div>
+      <div class="point"><strong>العقول التي تتخيل هي التي تبتكر</strong> وتأتي بالجديد بدلًا من تقليد ما هو موجود.</div>
+      <div class="point"><strong>مخترعات اليوم بداية</strong> لما هو آتٍ؛ فكل اختراع جديد يفتح الباب لاختراعات أكبر في المستقبل.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>معاني الكلمات</h2>
+    <table>
+      <tr><th>الكلمة</th><th>المعنى</th></tr>
+      <tr><td class="word">تكمن</td><td>توجد وتتركز</td></tr>
+      <tr><td class="word">أذهان</td><td>عقول، مفردها: ذهن</td></tr>
+      <tr><td class="word">تطرأ</td><td>تخطر على البال</td></tr>
+      <tr><td class="word">يبدو</td><td>يظهر، مضادها: يختفي</td></tr>
+      <tr><td class="word">الوقود</td><td>الدافع والمحرك</td></tr>
+      <tr><td class="word">تبتكر</td><td>تخترع وتأتي بالجديد، مضادها: تقلد</td></tr>
+      <tr><td class="word">نتخيل</td><td>نتصور في أذهاننا</td></tr>
+      <tr><td class="word">غيّروا</td><td>طوّروا وبدّلوا إلى الأفضل</td></tr>
+      <tr><td class="word">تتحول</td><td>تتغير وتتبدل، مضادها: تثبت</td></tr>
+      <tr><td class="word">خيال</td><td>صورة في الذهن، جمعها: أخيلة</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>سؤال وجواب</h2>
+
+    <div class="qa">
+      <div class="q"><strong>س١: كيف تبدأ المخترعات؟</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">تبدأ المخترعات أفكارًا خيالية تطرأ في أذهان العلماء والمخترعين، ثم تتحول بالعلم والتجارب إلى أشياء حقيقية نستخدمها في حياتنا.</div>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><strong>س٢: ما دور العقول المبدعة؟</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">العقول المبدعة تأخذ الأفكار التي تبدو مستحيلة وتحوّلها إلى واقع؛ فهي التي تتخيل أولًا، ثم تبتكر وتغيّر وجه الحياة الإنسانية.</div>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><strong>س٣: اذكر مثالًا لحلم بدا مستحيلًا ثم تحقق.</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">حلم الطيران عند الأخوين رايت؛ كانا يتخيلان الطيران في السماء مثل الطيور، وبالدراسة والتجارب العلمية اخترعا الطائرة وأصبح الحلم حقيقة.</div>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><strong>س٤: هل الخيال وحده يكفي لصناعة اختراع جديد؟</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">لا، الخيال وحده لا يكفي؛ فلا بد معه من العلم والدراسة والتجارب والمثابرة حتى تتحول الفكرة الخيالية إلى اختراع حقيقي.</div>
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q"><strong>س٥: بمَ شُبّه الخيال في الدرس؟</strong><br>
+        <button type="button" onclick="toggleAnswer(this)">أظهر الإجابة</button>
+        <div class="a">شُبّه الخيال بالوقود الذي يحرّك عجلة الإبداع والابتكار؛ فكما لا تتحرك السيارة بلا وقود، لا يتحرك الإبداع بلا خيال.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>اختبر نفسك</h2>
+    <div id="quiz"></div>
+    <div class="score-box" id="scoreBox">
+      <div>نتيجتك</div>
+      <div class="score" id="scoreText"></div>
+      <div id="scoreMsg"></div>
+      <button type="button" onclick="resetQuiz()">حاول مرة أخرى</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>درس نتعلمه</h2>
+    <div class="card lesson-end">
+      لا تستصغر أي فكرة تخطر في ذهنك؛ فكل اختراع عظيم بدأ <strong>حلمًا في عقل مبدع</strong>.
+      تخيّل، وتعلّم، وجرّب، ولا تيأس من المحاولة، فقد تكون فكرتك اليوم هي
+      <strong>اختراع المستقبل</strong>.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="line"></div>
+  مستر عبدالرحمن سنوسي — معلم اللغة العربية
+</footer>
+
+<script>
+function toggleAnswer(btn){
+  var a = btn.parentElement.querySelector('.a');
+  var open = a.classList.toggle('open');
+  btn.textContent = open ? 'أخفِ الإجابة' : 'أظهر الإجابة';
+}
+
+var QUESTIONS = [
+  {q:'بدأت المخترعات الحديثة التي نراها اليوم في الأصل على شكل:',
+   opts:['قوانين مفروضة','أفكار خيالية','صدف غير مقصودة','أشياء جاهزة في الطبيعة'], answer:1},
+  {q:'أين تكمن الإجابة عن كيفية تحول الأفكار إلى اختراعات؟',
+   opts:['في الصدفة','في تقليد الآخرين','في العقول المبدعة','في كثرة المال'], answer:2},
+  {q:'حوّل الأخوان رايت حلم الطيران إلى حقيقة بالاعتماد على:',
+   opts:['الدراسة والتجربة','الأمنيات والأحلام','الصدفة','التخيل فقط دون عمل'], answer:0},
+  {q:'معنى كلمة «تكمن» في الدرس:',
+   opts:['تختفي','تنعدم','تزول','توجد وتتركز'], answer:3},
+  {q:'شُبّه الخيال في الدرس بأنه:',
+   opts:['عجلة الإبداع','الوقود الذي يحرّك عجلة الإبداع','طائر يحلق في السماء','حلم بعيد المنال'], answer:1},
+  {q:'مفرد كلمة «أذهان»:',
+   opts:['ذهن','ذاهن','مذهب','ذهول'], answer:0},
+  {q:'مضاد كلمة «تبتكر»:',
+   opts:['تخترع','تأتي بالجديد','تقلد','تطور'], answer:2},
+  {q:'الخيال وحده لا يكفي لصناعة اختراع؛ لأنه يحتاج أيضًا إلى:',
+   opts:['الحظ','العلم والتجارب','كثرة النوم','تقليد الطيور فقط'], answer:1},
+  {q:'مضاد كلمة «تتحول»:',
+   opts:['تتغير','تتبدل','تتطور','تثبت'], answer:3},
+  {q:'اختراعات المستقبل تقوم على:',
+   opts:['العلم والخيال معًا','العلم وحده','الخيال وحده','الصدفة وحدها'], answer:0}
+];
+
+var answered = 0, score = 0;
+var AR_NUM = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+
+function buildQuiz(){
+  answered = 0; score = 0;
+  var box = document.getElementById('quiz');
+  box.innerHTML = '';
+  document.getElementById('scoreBox').classList.remove('show');
+  QUESTIONS.forEach(function(item, qi){
+    var div = document.createElement('div');
+    div.className = 'quiz-q';
+    var html = '<div class="qtext"><span class="qnum">' + AR_NUM[qi] + '</span>' + item.q + '</div><div class="opts">';
+    item.opts.forEach(function(opt, oi){
+      html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' + opt + '</button>';
+    });
+    html += '</div><div class="feedback"></div>';
+    div.innerHTML = html;
+    box.appendChild(div);
+  });
+  var buttons = box.querySelectorAll('.opt');
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ pick(b); });
+  });
+}
+
+function pick(btn){
+  var qi = parseInt(btn.getAttribute('data-q'), 10);
+  var oi = parseInt(btn.getAttribute('data-o'), 10);
+  var item = QUESTIONS[qi];
+  var wrap = btn.closest('.quiz-q');
+  var opts = wrap.querySelectorAll('.opt');
+  opts.forEach(function(o){ o.disabled = true; });
+  opts[item.answer].classList.add('correct');
+  var fb = wrap.querySelector('.feedback');
+  if(oi === item.answer){
+    score++;
+    fb.textContent = 'إجابة صحيحة، أحسنت.';
+    fb.className = 'feedback show ok';
+  }else{
+    btn.classList.add('wrong');
+    fb.textContent = 'إجابة غير صحيحة. الإجابة الصحيحة: ' + item.opts[item.answer];
+    fb.className = 'feedback show no';
+  }
+  answered++;
+  if(answered === QUESTIONS.length){
+    var sb = document.getElementById('scoreBox');
+    document.getElementById('scoreText').textContent = score + ' من ' + QUESTIONS.length;
+    var msg;
+    if(score === QUESTIONS.length){ msg = 'ممتاز! أنت نجم الدرس.'; }
+    else if(score >= 8){ msg = 'رائع! فهمت الدرس جيدًا.'; }
+    else if(score >= 5){ msg = 'جيد، راجع الملخص مرة أخرى وستتفوق.'; }
+    else { msg = 'لا بأس، اقرأ الملخص بهدوء ثم حاول مرة أخرى.'; }
+    document.getElementById('scoreMsg').textContent = msg;
+    sb.classList.add('show');
+    sb.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+function resetQuiz(){ buildQuiz(); }
+
+buildQuiz();
+</script>
+</body>
+</html>
